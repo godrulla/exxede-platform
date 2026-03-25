@@ -1,0 +1,72 @@
+// Terminal Container Styles
+.workspace-terminal {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-primary);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  
+  &.open {
+    min-height: 200px;
+  }
+  
+  .sidebar-header {
+    flex-shrink: 0;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-primary);
+  }
+}
+
+// XTerm Specific Styles
+.xterm {
+  padding: 0.75rem;
+  height: 100%;
+  overflow: hidden;
+  
+  // Ensure the terminal viewport can scroll
+  .xterm-viewport {
+    background-color: transparent !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: var(--scrollbar-track, rgba(255, 255, 255, 0.1));
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb, rgba(255, 255, 255, 0.3));
+      border-radius: 4px;
+      
+      &:hover {
+        background: var(--scrollbar-thumb-hover, rgba(255, 255, 255, 0.5));
+      }
+    }
+  }
+  
+  .xterm-screen {
+    // Ensure proper line height for readability
+    line-height: 1.2;
+  }
+  
+  // Selection styling
+  .xterm-selection div {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  // Cursor styling
+  .xterm-cursor-layer .xterm-cursor {
+    background-color: var(--terminal-cursor, #ffffff) !important;
+  }
+  
+  // Link styling
+  .xterm-link {
+    color: var(--terminal-link, #3794ff) !important;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

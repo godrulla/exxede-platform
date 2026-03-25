@@ -1,0 +1,278 @@
+// Aurora Background Styles
+.aurora-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+// Sky Gradient Base
+.sky-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--aurora-sky-top) 0%,
+    var(--aurora-sky-middle) 50%,
+    var(--aurora-sky-bottom) 100%
+  );
+  transition: background 0.5s ease;
+}
+
+// Sky Drift Container - Natural left-to-right movement
+.sky-rotation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120%; // Wider to allow smooth drift
+  height: 100%;
+  animation: skyDrift 180s linear infinite; // 3 minutes for full cycle
+  will-change: transform; // GPU acceleration
+}
+
+// Parallax layers for depth
+.star-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  // Add subtle parallax drift for depth
+  &.parallax-near {
+    animation: nearStarDrift 150s linear infinite; // Slightly faster
+  }
+  
+  &.parallax-far {
+    animation: farStarDrift 210s linear infinite; // Slightly slower
+  }
+}
+
+@keyframes skyDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-20%); // Drift left, revealing new stars on right
+  }
+}
+
+@keyframes nearStarDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%); // Faster drift for depth effect
+  }
+}
+
+@keyframes farStarDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-15%); // Slower drift for depth effect
+  }
+}
+
+// Stars are now the main protagonists
+
+// Star Field
+.star-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform; // GPU acceleration for rotation
+}
+
+.star {
+  position: absolute;
+  background: var(--aurora-star-color);
+  border-radius: 50%;
+  animation: starTwinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--aurora-star-glow);
+  will-change: transform, opacity; // GPU acceleration
+  transform: translate3d(0, 0, 0); // Force hardware acceleration
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+// Binary star animation - faster pulsing
+@keyframes binaryStarPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale3d(1, 1, 1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale3d(1.3, 1.3, 1);
+  }
+  75% {
+    opacity: 0.8;
+    transform: scale3d(0.9, 0.9, 1);
+  }
+}
+
+// Constellation star animation - more prominent
+@keyframes constellationTwinkle {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale3d(1, 1, 1);
+  }
+  33% {
+    opacity: 1;
+    transform: scale3d(1.2, 1.2, 1);
+  }
+  66% {
+    opacity: 0.9;
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+// Interactive constellation lines appear on hover
+
+// Atmospheric Effects
+.atmosphere-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    var(--aurora-atmosphere-glow) 0%,
+    transparent 70%
+  );
+  opacity: 0.2;
+  animation: atmosphereGlow 10s ease-in-out infinite;
+}
+
+@keyframes atmosphereGlow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+.cosmic-dust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, var(--aurora-dust-color), transparent),
+    radial-gradient(1px 1px at 40px 70px, var(--aurora-dust-color), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--aurora-dust-color), transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--aurora-dust-color), transparent),
+    radial-gradient(1px 1px at 160px 30px, var(--aurora-dust-color), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: cosmicDust 60s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes cosmicDust {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+// Intensity Variations
+.aurora-background[data-intensity="low"] {
+  .aurora-layer {
+    opacity: 0.4;
+  }
+  
+  .star {
+    animation-duration: 4s;
+  }
+  
+  .atmosphere-glow {
+    opacity: 0.1;
+  }
+}
+
+.aurora-background[data-intensity="high"] {
+  .aurora-layer {
+    opacity: 0.9;
+    filter: blur(1px);
+  }
+  
+  .star {
+    animation-duration: 2s;
+    box-shadow: 0 0 10px var(--aurora-star-glow);
+  }
+  
+  .atmosphere-glow {
+    opacity: 0.3;
+  }
+  
+  .cosmic-dust {
+    opacity: 0.5;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .sky-rotation {
+    animation-duration: 240s; // Slower drift on mobile for better performance
+  }
+  
+  .star-field.parallax-near {
+    animation-duration: 200s; // Slower parallax on mobile
+  }
+  
+  .star-field.parallax-far {
+    animation-duration: 280s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-rotation {
+    animation: none;
+  }
+  
+  .star-field.parallax-near,
+  .star-field.parallax-far {
+    animation: none;
+  }
+  
+  .star {
+    animation: none;
+    opacity: 0.6;
+  }
+  
+  .atmosphere-glow {
+    animation: none;
+  }
+  
+  .cosmic-dust {
+    animation: none;
+  }
+}

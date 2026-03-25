@@ -1,0 +1,81 @@
+# Context Engineering MCP Configuration
+# This file configures the neural field parameters and protocols
+
+# Token budget management
+token_budget: 4000
+max_context_atoms: 20
+context_window_size: 8192
+
+# Neural field parameters
+field_parameters:
+  decay_rate: 0.05                    # How quickly patterns fade without reinforcement
+  boundary_permeability: 0.8          # How easily new information enters the field
+  resonance_bandwidth: 0.6            # How broadly patterns resonate with each other
+  attractor_threshold: 0.7            # Strength needed for attractor formation
+
+# Protocol configuration
+protocols:
+  memory_persistence: true            # Enable persistent memory across sessions
+  resonance_scaffolding: true         # Amplify coherent patterns, dampen noise
+  auto_pruning: true                  # Automatically prune weak patterns
+  attractor_formation: true           # Enable automatic attractor formation
+  self_repair: true                   # Enable self-repair mechanisms
+
+# Context optimization settings
+optimization:
+  target_efficiency: 0.8              # Target token efficiency ratio
+  preserve_attractors: true           # Always preserve attractor patterns
+  importance_threshold: 0.3           # Minimum importance to keep patterns
+  resonance_amplification: 1.2        # Amplification factor for resonant patterns
+
+# Protocol shell defaults
+protocol_shells:
+  default_version: "1.0.0"
+  framework: "context-engineering"
+  enable_meta_tracking: true          # Track protocol effectiveness
+  enable_composition: true            # Allow protocol composition
+
+# Memory management
+memory:
+  max_atoms: 1000                     # Maximum stored context atoms
+  cleanup_interval: 3600              # Cleanup interval in seconds
+  importance_decay: 0.02              # How quickly importance decays over time
+  
+# Biological metaphor mappings
+metaphor_mappings:
+  atoms:
+    min_tokens: 1
+    max_tokens: 50
+    default_importance: 1.0
+  
+  molecules:
+    min_atoms: 2
+    max_atoms: 10
+    resonance_threshold: 0.3
+  
+  cells:
+    memory_capacity: 100
+    persistence_threshold: 0.5
+  
+  organs:
+    max_coordination_chains: 5
+    specialization_threshold: 0.7
+
+# Evaluation metrics
+evaluation:
+  track_effectiveness: true
+  measure_coherence: true
+  measure_stability: true
+  measure_emergence: true
+  
+  quality_thresholds:
+    coherence_min: 0.6
+    stability_min: 0.7
+    emergence_min: 0.4
+    
+# Development settings
+development:
+  debug_mode: false
+  log_field_operations: true
+  save_field_history: true
+  enable_visualization: false

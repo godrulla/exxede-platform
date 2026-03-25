@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exxede Chat UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Base colors */
+            --background: #ffffff;
+            --foreground: #000000;
+            --primary: #f0f9ff;
+            --primary-foreground: #0c4a6e;
+            --secondary: rgba(0, 0, 0, 0);
+            --secondary-foreground: #000000;
+            --muted: #f1f5f9;
+            --muted-foreground: #64748b;
+            --accent: #e0f2fe;
+            --accent-foreground: #0369a1;
+            
+            /* Chat specific colors */
+            --chat-ai-message-bg: #f1f5f9;
+            --chat-user-message-bg: #f0f9ff;
+            --chat-ai-text: #000000;
+            --chat-user-text: #0c4a6e;
+            
+            /* Border and input colors */
+            --border: #e2e8f0;
+            --input: #e2e8f0;
+            --ring: #0284c7;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #020617;
+                --foreground: #ffffff;
+                --primary: #0c4a6e;
+                --primary-foreground: #e0f2fe;
+                --secondary: rgba(255, 255, 255, 0);
+                --secondary-foreground: #ffffff;
+                --muted: #1e293b;
+                --muted-foreground: #94a3b8;
+                --accent: #0c4a6e;
+                --accent-foreground: #e0f2fe;
+                
+                --chat-ai-message-bg: #1e293b;
+                --chat-user-message-bg: #0c4a6e;
+                --chat-ai-text: #ffffff;
+                --chat-user-text: #e0f2fe;
+                
+                --border: #1e293b;
+                --input: #1e293b;
+                --ring: #0284c7;
+            }
+        }
+
+        /* Core animations */
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typing {
+            0%, 100% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Custom styles */
+        .chat-container {
+            max-width: 39.6rem;
+            min-width: min(640px, 100%);
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-ai {
+            animation: fadeInUp 400ms cubic-bezier(0, 0, 0.2, 1) forwards;
+            background-color: var(--chat-ai-message-bg);
+            color: var(--chat-ai-text);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .message-user {
+            animation: fadeInRight 300ms cubic-bezier(0, 0, 0.2, 1) forwards;
+            background-color: var(--chat-user-message-bg);
+            color: var(--chat-user-text);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .typing-indicator span {
+            animation: typing 1.4s infinite;
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--chat-ai-text);
+            margin: 0 2px;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 200ms;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 400ms;
+        }
+
+        .chat-input {
+            transition: all 200ms ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chat-input:focus {
+            border-color: var(--ring);
+            box-shadow: var(--shadow-md);
+            outline: none;
+        }
+
+        .send-button {
+            transition: all 200ms ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+
+        .send-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Custom scrollbar */
+        .messages-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(100, 100, 100, 0.3);
+            border-radius: 4px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 100, 100, 0.5);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .chat-container {
+                min-width: 100%;
+                height: 100dvh;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)]">
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="h-[54px] border-b border-[var(--border)] flex items-center justify-between px-4 py-2 bg-[var(--background)]">
+            <div class="flex items-center gap-2">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+                <span class="font-medium">AI Assistant</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 text-sm rounded hover:bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+                    Clear Chat
+                </button>
+                <button class="px-3 py-1.5 text-sm rounded bg-[var(--primary)] text-[var(--primary-foreground)]">
+                    New Chat
+                </button>
+            </div>
+        </header>
+
+        <!-- Messages Container -->
+        <div class="messages-container flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- AI Message -->
+            <div class="message-ai rounded-lg p-4 max-w-[80%]">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-[var(--primary)] flex items-center justify-center text-[var(--primary-foreground)]">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="message-user rounded-lg p-4 max-w-[80%] ml-auto">
+                <div class="flex items-start gap-3 flex-row-reverse">
+                    <div class="w-8 h-8 rounded-full bg-[var(--secondary)] flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p>Can you help me with some design ideas?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Message with Code -->
+            <div class="message-ai rounded-lg p-4 max-w-[80%]">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-[var(--primary)] flex items-center justify-center text-[var(--primary-foreground)]">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <p>Here's a simple example of a button component:</p>
+                        <pre class="bg-[var(--muted)] p-3 rounded-md font-mono text-sm overflow-x-auto"><code>&lt;button class="px-4 py-2 rounded-lg bg-blue-500 text-white"&gt;
+  Click me
+&lt;/button&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Typing Indicator -->
+            <div class="message-ai rounded-lg p-4 max-w-[80%]">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-[var(--primary)] flex items-center justify-center text-[var(--primary-foreground)]">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div class="typing-indicator mt-2">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="border-t border-[var(--border)] p-4 bg-[var(--background)]">
+            <div class="flex gap-2">
+                <input type="text" 
+                       class="chat-input flex-1 rounded-lg px-4 py-2 bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]"
+                       placeholder="Write a message...">
+                <button class="send-button px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center gap-2">
+                    <span>Send</span>
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Smooth scroll to bottom on new messages
+        const messagesContainer = document.querySelector('.messages-container');
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        // Demo interaction
+        const input = document.querySelector('.chat-input');
+        const sendButton = document.querySelector('.send-button');
+        
+        function handleSend() {
+            const text = input.value.trim();
+            if (!text) return;
+            
+            // Create user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message-user rounded-lg p-4 max-w-[80%] ml-auto';
+            userMsg.innerHTML = `
+                <div class="flex items-start gap-3 flex-row-reverse">
+                    <div class="w-8 h-8 rounded-full bg-[var(--secondary)] flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p>${text}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Add to container
+            messagesContainer.insertBefore(userMsg, messagesContainer.lastElementChild);
+            lucide.createIcons({
+                icons: {
+                    user: userMsg.querySelector('i'),
+                },
+            });
+            
+            // Clear input
+            input.value = '';
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        sendButton.addEventListener('click', handleSend);
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+    </script>
+</body>
+</html>

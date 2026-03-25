@@ -1,0 +1,58 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "exxede"
+compatibility_flags = [
+  "nodejs_compat_v2",
+  "streams_enable_constructors", 
+  "transformstream_enable_standard_constructor",
+  "url_standard",
+  "fetch_refuses_unknown_protocols"
+]
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./build/client"
+send_metrics = false
+
+[[r2_buckets]]
+binding = "WEBSOCKET_BUCKET"
+bucket_name = "exxede-websocket-bucket"
+
+[vars]
+BASE_URL = "http://localhost:8787" # Default for local development
+
+[[workers]]
+name = "websocket-worker"
+main = "worker/src/index.ts"
+routes = [
+  { pattern = "*/websocket", zone_id = "*" }
+]
+compatibility_date = "2024-09-23"
+compatibility_flags = [
+  "nodejs_compat_v2",
+  "streams_enable_constructors", 
+  "transformstream_enable_standard_constructor",
+  "url_standard",
+  "fetch_refuses_unknown_protocols"
+]
+
+
+# Environment variables - Set these in your Cloudflare Pages dashboard
+# Required AI API Keys:
+# ANTHROPIC_API_KEY = ""
+# OPENAI_API_KEY = ""
+# GROQ_API_KEY = ""
+# GOOGLE_GENERATIVE_AI_API_KEY = ""
+# MISTRAL_API_KEY = ""
+# XAI_API_KEY = ""
+# PERPLEXITY_API_KEY = ""
+# COHERE_API_KEY = ""
+# DEEPSEEK_API_KEY = ""
+
+# Optional Custom API Base URLs:
+# OPENAI_LIKE_API_BASE_URL = ""
+# OLLAMA_API_BASE_URL = ""
+# LMSTUDIO_API_BASE_URL = ""
+# TOGETHER_API_BASE_URL = ""
+
+# Supabase Configuration:
+# SUPABASE_URL = ""
+# SUPABASE_ANON_KEY = ""
+# SUPABASE_SERVICE_ROLE_KEY = ""

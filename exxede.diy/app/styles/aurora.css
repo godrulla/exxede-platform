@@ -1,0 +1,40 @@
+
+@keyframes auroraWave1 {
+  0% { transform: skewX(-5deg) scaleY(1); }
+  25% { transform: skewX(5deg) scaleY(1.1); }
+  50% { transform: skewX(-3deg) scaleY(0.9); }
+  75% { transform: skewX(3deg) scaleY(1.05); }
+  100% { transform: skewX(-5deg) scaleY(1); }
+}
+@keyframes auroraWave2 {
+  0% { transform: skewX(3deg) scaleY(0.95); }
+  33% { transform: skewX(-4deg) scaleY(1.1); }
+  66% { transform: skewX(2deg) scaleY(0.85); }
+  100% { transform: skewX(3deg) scaleY(0.95); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes shootingStar {
+  0% { transform: translateX(0) translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(100vw) translateY(100vh); opacity: 0; }
+}
+@keyframes skyRotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes auroraWave3 {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+  50% { transform: scale(1.2) rotate(2deg); opacity: 0.5; }
+}
+@keyframes atmosphereGlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+@keyframes cosmicDust {
+  from { transform: translateX(0); }
+  to { transform: translateX(-200px); }
+}

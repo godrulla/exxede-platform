@@ -1,0 +1,17 @@
+.Toastify__toast {
+  --at-apply: shadow-md;
+
+  background-color: var(--exxede-elements-bg-depth-2);
+  color: var(--exxede-elements-textPrimary);
+  border: 1px solid var(--exxede-elements-borderColor);
+}
+
+.Toastify__close-button {
+  color: var(--exxede-elements-item-contentDefault);
+  opacity: 1;
+  transition: none;
+
+  &:hover {
+    color: var(--exxede-elements-item-contentActive);
+  }
+}

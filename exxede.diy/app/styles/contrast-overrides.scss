@@ -1,0 +1,237 @@
+/* EMERGENCY HIGH CONTRAST OVERRIDES FOR CRITICAL VISIBILITY */
+
+/* IMMEDIATE BUTTON FIXES */
+button, .button, [role="button"], input[type="button"], input[type="submit"] {
+  color: black !important;
+  background-color: white !important;
+  border: 2px solid #333 !important;
+  font-weight: 600 !important;
+  
+  &:hover {
+    background-color: #f0f0f0 !important;
+    color: black !important;
+  }
+  
+  /* Dark theme button overrides */
+  [data-theme='dark'] & {
+    color: white !important;
+    background-color: #333 !important;
+    border-color: #666 !important;
+    
+    &:hover {
+      background-color: #444 !important;
+      color: white !important;
+    }
+  }
+}
+
+/* ACCENT/PRIMARY BUTTONS */
+.bg-accent-500, .bg-purple-500, [class*="bg-accent"], [class*="bg-purple"] {
+  background-color: #6366f1 !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 600 !important;
+  
+  &:hover {
+    background-color: #4f46e5 !important;
+    color: white !important;
+  }
+}
+
+/* SEND BUTTON SPECIFIC */
+.bg-accent-500 {
+  background-color: #6366f1 !important;
+  color: white !important;
+}
+
+/* EMERGENCY TEXT AND INPUT FIXES */
+input, textarea, select {
+  color: black !important;
+  background-color: white !important;
+  border: 2px solid #333 !important;
+  
+  &::placeholder {
+    color: #666 !important;
+    opacity: 1 !important;
+  }
+  
+  [data-theme='dark'] & {
+    color: white !important;
+    background-color: #222 !important;
+    border-color: #666 !important;
+    
+    &::placeholder {
+      color: #aaa !important;
+    }
+  }
+}
+
+/* TEXT COLOR EMERGENCY FIXES */
+.text-gray-400, .text-gray-500, .text-gray-600 {
+  color: #333 !important;
+  
+  [data-theme='dark'] & {
+    color: #ccc !important;
+  }
+}
+
+/* LINK FIXES */
+a {
+  color: #0066cc !important;
+  text-decoration: underline !important;
+  
+  [data-theme='dark'] & {
+    color: #66b3ff !important;
+  }
+}
+
+/* DROPDOWN AND SELECT FIXES */
+select, .dropdown, [role="listbox"] {
+  color: black !important;
+  background-color: white !important;
+  border: 2px solid #333 !important;
+  
+  [data-theme='dark'] & {
+    color: white !important;
+    background-color: #333 !important;
+    border-color: #666 !important;
+  }
+}
+
+/* High Contrast Overrides for Better Visibility */
+
+/* Button contrast improvements */
+button, .button, [role="button"] {
+  &:not(.bg-transparent) {
+    color: var(--exxede-elements-textPrimary) !important;
+    font-weight: 500 !important;
+  }
+  
+  /* Primary buttons - ensure dark text on light backgrounds */
+  &.bg-exxede-elements-button-primary-background,
+  &[class*="bg-purple"], 
+  &[class*="bg-accent"] {
+    color: theme('colors.white') !important;
+    font-weight: 600 !important;
+  }
+  
+  /* Secondary buttons */
+  &.bg-exxede-elements-button-secondary-background {
+    color: var(--exxede-elements-textPrimary) !important;
+    border: 1px solid var(--exxede-elements-borderColor) !important;
+  }
+}
+
+/* Text color improvements */
+.text-exxede-elements-textSecondary {
+  color: var(--exxede-elements-textSecondary) !important;
+}
+
+.text-exxede-elements-textTertiary {
+  color: var(--exxede-elements-textTertiary) !important;
+}
+
+.text-exxede-elements-textPrimary {
+  color: var(--exxede-elements-textPrimary) !important;
+}
+
+/* Menu and sidebar improvements */
+.sidebar, .menu, [role="menu"] {
+  .text-gray-400, .text-gray-500, .text-gray-600 {
+    color: var(--exxede-elements-textSecondary) !important;
+  }
+}
+
+/* Link improvements */
+a {
+  color: var(--exxede-elements-textPrimary);
+  
+  &:hover {
+    color: theme('colors.accent.600');
+  }
+}
+
+/* Input and form improvements */
+input, textarea, select {
+  color: var(--exxede-elements-textPrimary) !important;
+  background-color: var(--exxede-elements-bg-depth-1) !important;
+  border: 1px solid var(--exxede-elements-borderColor) !important;
+  
+  &::placeholder {
+    color: var(--exxede-elements-textTertiary) !important;
+    opacity: 0.8 !important;
+  }
+}
+
+/* Dialog and modal improvements */
+[role="dialog"], .dialog, .modal {
+  color: var(--exxede-elements-textPrimary) !important;
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--exxede-elements-textPrimary) !important;
+  }
+  
+  p, span, div {
+    color: var(--exxede-elements-textSecondary) !important;
+  }
+}
+
+/* Chat message improvements */
+.message, .chat-message {
+  color: var(--exxede-elements-textPrimary) !important;
+  
+  .message-content {
+    color: var(--exxede-elements-textPrimary) !important;
+  }
+}
+
+/* Icon improvements */
+.icon, [class*="i-"], svg {
+  color: var(--exxede-elements-icon-secondary) !important;
+  
+  &:hover {
+    color: var(--exxede-elements-icon-primary) !important;
+  }
+}
+
+/* Force dark text on light themes */
+:root:not([data-theme='dark']) {
+  * {
+    --text-fallback: theme('colors.black');
+  }
+  
+  .text-gray-400, .text-gray-500, .text-gray-600 {
+    color: theme('colors.gray.700') !important;
+  }
+}
+
+/* Force light text on dark themes */
+:root[data-theme='dark'] {
+  * {
+    --text-fallback: theme('colors.white');
+  }
+  
+  .text-gray-400, .text-gray-500, .text-gray-600 {
+    color: theme('colors.gray.300') !important;
+  }
+}
+
+/* Ensure styling sections are visible and properly styled */
+.styling-section, .config-section, .settings-section {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+  max-width: 24rem !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  
+  /* Ensure proper text colors based on theme */
+  color: var(--text-fallback, var(--exxede-elements-textPrimary)) !important;
+  
+  /* Icons within these sections should follow theme colors */
+  .icon, [class*="i-"], svg {
+    color: var(--exxede-elements-icon-primary) !important;
+  }
+}

@@ -1,0 +1,135 @@
+:root {
+  --cm-backgroundColor: var(--exxede-elements-editor-backgroundColor, var(--exxede-elements-bg-depth-1));
+  --cm-textColor: var(--exxede-elements-editor-textColor, var(--exxede-elements-textPrimary));
+
+  /* Gutter */
+
+  --cm-gutter-backgroundColor: var(--exxede-elements-editor-gutter-backgroundColor, var(--cm-backgroundColor));
+  --cm-gutter-textColor: var(--exxede-elements-editor-gutter-textColor, var(--exxede-elements-textSecondary));
+  --cm-gutter-activeLineTextColor: var(--exxede-elements-editor-gutter-activeLineTextColor, var(--cm-gutter-textColor));
+
+  /* Fold Gutter */
+
+  --cm-foldGutter-textColor: var(--exxede-elements-editor-foldGutter-textColor, var(--cm-gutter-textColor));
+  --cm-foldGutter-textColorHover: var(--exxede-elements-editor-foldGutter-textColorHover, var(--cm-gutter-textColor));
+
+  /* Active Line */
+
+  --cm-activeLineBackgroundColor: var(--exxede-elements-editor-activeLineBackgroundColor, rgb(224 231 235 / 20%));
+
+  /* Cursor */
+
+  --cm-cursor-width: 2px;
+  --cm-cursor-backgroundColor: var(--exxede-elements-editor-cursorColor, var(--exxede-elements-textSecondary));
+
+  /* Matching Brackets */
+
+  --cm-matching-bracket: var(--exxede-elements-editor-matchingBracketBackgroundColor, rgb(50 140 130 / 0.3));
+
+  /* Selection */
+
+  --cm-selection-backgroundColorFocused: var(--exxede-elements-editor-selection-backgroundColor, #42b4ff);
+  --cm-selection-backgroundOpacityFocused: var(--exxede-elements-editor-selection-backgroundOpacity, 0.3);
+  --cm-selection-backgroundColorBlured: var(--exxede-elements-editor-selection-inactiveBackgroundColor, #c9e9ff);
+  --cm-selection-backgroundOpacityBlured: var(--exxede-elements-editor-selection-inactiveBackgroundOpacity, 0.5);
+
+  /* Panels */
+
+  --cm-panels-borderColor: var(--exxede-elements-editor-panels-borderColor, var(--exxede-elements-borderColor));
+
+  /* Search */
+
+  --cm-search-backgroundColor: var(--exxede-elements-editor-search-backgroundColor, var(--cm-backgroundColor));
+  --cm-search-textColor: var(--exxede-elements-editor-search-textColor, var(--exxede-elements-textSecondary));
+  --cm-search-closeButton-backgroundColor: var(--exxede-elements-editor-search-closeButton-backgroundColor, transparent);
+
+  --cm-search-closeButton-backgroundColorHover: var(
+    --exxede-elements-editor-search-closeButton-backgroundColorHover,
+    var(--exxede-elements-item-backgroundActive)
+  );
+
+  --cm-search-closeButton-textColor: var(
+    --exxede-elements-editor-search-closeButton-textColor,
+    var(--exxede-elements-item-contentDefault)
+  );
+
+  --cm-search-closeButton-textColorHover: var(
+    --exxede-elements-editor-search-closeButton-textColorHover,
+    var(--exxede-elements-item-contentActive)
+  );
+
+  --cm-search-button-backgroundColor: var(
+    --exxede-elements-editor-search-button-backgroundColor,
+    var(--exxede-elements-item-backgroundDefault)
+  );
+
+  --cm-search-button-backgroundColorHover: var(
+    --exxede-elements-editor-search-button-backgroundColorHover,
+    var(--exxede-elements-item-backgroundActive)
+  );
+
+  --cm-search-button-textColor: var(--exxede-elements-editor-search-button-textColor, var(--exxede-elements-textSecondary));
+
+  --cm-search-button-textColorHover: var(
+    --exxede-elements-editor-search-button-textColorHover,
+    var(--exxede-elements-textPrimary)
+  );
+
+  --cm-search-button-borderColor: var(--exxede-elements-editor-search-button-borderColor, transparent);
+  --cm-search-button-borderColorHover: var(--exxede-elements-editor-search-button-borderColorHover, transparent);
+
+  --cm-search-button-borderColorFocused: var(
+    --exxede-elements-editor-search-button-borderColorFocused,
+    var(--exxede-elements-borderColorActive)
+  );
+
+  --cm-search-input-backgroundColor: var(--exxede-elements-editor-search-input-backgroundColor, transparent);
+  --cm-search-input-textColor: var(--exxede-elements-editor-search-input-textColor, var(--exxede-elements-textPrimary));
+  --cm-search-input-borderColor: var(--exxede-elements-editor-search-input-borderColor, var(--exxede-elements-borderColor));
+
+  --cm-search-input-borderColorFocused: var(
+    --exxede-elements-editor-search-input-borderColorFocused,
+    var(--exxede-elements-borderColorActive)
+  );
+
+  /* Tooltip */
+
+  --cm-tooltip-backgroundColor: var(--exxede-elements-editor-tooltip-backgroundColor, var(--cm-backgroundColor));
+  --cm-tooltip-textColor: var(--exxede-elements-editor-tooltip-textColor, var(--exxede-elements-textPrimary));
+
+  --cm-tooltip-backgroundColorSelected: var(
+    --exxede-elements-editor-tooltip-backgroundColorSelected,
+    theme('colors.alpha.accent.30')
+  );
+
+  --cm-tooltip-textColorSelected: var(
+    --exxede-elements-editor-tooltip-textColorSelected,
+    var(--exxede-elements-textPrimary)
+  );
+
+  --cm-tooltip-borderColor: var(--exxede-elements-editor-tooltip-borderColor, var(--exxede-elements-borderColor));
+
+  --cm-searchMatch-backgroundColor: var(--exxede-elements-editor-searchMatch-backgroundColor, rgba(234, 92, 0, 0.33));
+}
+
+html[data-theme='light'] {
+  --exxede-elements-editor-gutter-textColor: #237893;
+  --exxede-elements-editor-gutter-activeLineTextColor: var(--exxede-elements-textPrimary);
+  --exxede-elements-editor-foldGutter-textColorHover: var(--exxede-elements-textPrimary);
+  --exxede-elements-editor-activeLineBackgroundColor: rgb(50 53 63 / 5%);
+  --exxede-elements-editor-tooltip-backgroundColorSelected: theme('colors.alpha.accent.20');
+  --exxede-elements-editor-search-button-backgroundColor: theme('colors.gray.100');
+  --exxede-elements-editor-search-button-backgroundColorHover: theme('colors.alpha.gray.10');
+}
+
+html[data-theme='dark'] {
+  --cm-backgroundColor: var(--exxede-elements-bg-depth-2);
+  --exxede-elements-editor-gutter-textColor: var(--exxede-elements-textTertiary);
+  --exxede-elements-editor-gutter-activeLineTextColor: var(--exxede-elements-textSecondary);
+  --exxede-elements-editor-selection-inactiveBackgroundOpacity: 0.3;
+  --exxede-elements-editor-activeLineBackgroundColor: rgb(50 53 63 / 50%);
+  --exxede-elements-editor-foldGutter-textColorHover: var(--exxede-elements-textPrimary);
+  --exxede-elements-editor-matchingBracketBackgroundColor: rgba(66, 180, 255, 0.3);
+  --exxede-elements-editor-search-button-backgroundColor: theme('colors.gray.800');
+  --exxede-elements-editor-search-button-backgroundColorHover: theme('colors.alpha.white.10');
+}

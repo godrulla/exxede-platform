@@ -1,0 +1,80 @@
+:root {
+  /* Base colors from existing system */
+  --background: var(--exxede-elements-bg-depth-1);
+  --foreground: var(--exxede-elements-textPrimary);
+  
+  /* Primary colors - using existing accent system */
+  --primary: var(--exxede-elements-button-primary-background);
+  --primary-foreground: var(--exxede-elements-button-primary-text);
+  
+  /* Secondary and accent colors */
+  --secondary: var(--exxede-elements-button-secondary-background);
+  --secondary-foreground: var(--exxede-elements-button-secondary-text);
+  --muted: var(--exxede-elements-bg-depth-2);
+  --muted-foreground: var(--exxede-elements-textSecondary);
+  --accent: var(--exxede-elements-item-backgroundAccent);
+  --accent-foreground: var(--exxede-elements-item-contentAccent);
+
+  /* UI element colors */
+  --card: var(--exxede-elements-bg-depth-2);
+  --card-foreground: var(--exxede-elements-textPrimary);
+  --popover: var(--exxede-elements-bg-depth-1);
+  --popover-foreground: var(--exxede-elements-textPrimary);
+  
+  /* Chat specific colors */
+  --chat-ai-message-bg: var(--exxede-elements-messages-background);
+  --chat-user-message-bg: var(--exxede-elements-button-primary-background);
+  --chat-ai-text: var(--exxede-chatbox-textPrimary);
+  --chat-user-text: var(--exxede-chatbox-textPrimary);
+  
+  /* Border and input colors */
+  --border: var(--exxede-elements-borderColor);
+  --input: var(--exxede-elements-borderColor);
+  --ring: var(--exxede-elements-borderColorActive);
+  
+  /* Destructive actions */
+  --destructive: var(--exxede-elements-button-danger-background);
+  --destructive-foreground: var(--exxede-elements-button-danger-text);
+
+  /* Chart colors - using existing accent variations */
+  --chart-1: var(--exxede-elements-item-contentAccent);
+  --chart-2: var(--exxede-elements-icon-success);
+  --chart-3: var(--exxede-elements-icon-error);
+  --chart-4: var(--exxede-elements-textSecondary);
+  --chart-5: var(--exxede-elements-textTertiary);
+
+  /* Sidebar colors */
+  --sidebar: var(--exxede-elements-sidebar-buttonBackgroundDefault);
+  --sidebar-foreground: var(--exxede-elements-sidebar-buttonText);
+  --sidebar-muted: var(--exxede-elements-bg-depth-3);
+  --sidebar-accent: var(--exxede-elements-sidebar-buttonBackgroundHover);
+  
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  /* Border radius */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 0.25rem);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  /* Spacing - using existing spacing unit */
+  --spacing: 0.25rem;
+
+  /* Shadows - matching existing system */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 6px 10px -1px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 30px -12px rgb(0 0 0 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+
+  /* Chat-specific shadows */
+  --message-shadow: var(--shadow-sm);
+  --input-shadow: var(--shadow-inner);
+}

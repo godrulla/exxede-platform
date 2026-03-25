@@ -1,0 +1,11 @@
+specVersion: "v1"
+serviceId: "exxedediy"
+location: "us-central1"
+schema: schema/exxede.gql
+  datasource:
+    postgresql:
+      database: "fdcdb"
+      cloudSql:
+        instanceId: "exxedediy-fdc"
+      # schemaValidation: "COMPATIBLE"
+connectorDirs: ["./connector"]

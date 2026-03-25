@@ -1,0 +1,210 @@
+// Dark Theme Variables
+:root {
+  // VS Code Dark Theme Colors
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --bg-accent: #094771;
+  
+  // Sidebar
+  --sidebar-bg: #252526;
+  --sidebar-border: #3e3e42;
+  --sidebar-hover: #2a2d2e;
+  --sidebar-active: #094771;
+  
+  // Editor
+  --editor-bg: #1e1e1e;
+  --editor-tab-bg: #2d2d30;
+  --editor-tab-active: #1e1e1e;
+  --editor-tab-border: #3e3e42;
+  
+  // Text Colors
+  --text-primary: #cccccc;
+  --text-secondary: #969696;
+  --text-muted: #6a6a6a;
+  --text-accent: #4fc3f7;
+  --text-success: #4caf50;
+  --text-warning: #ff9800;
+  --text-error: #f44336;
+  
+  // Borders
+  --border-primary: #3e3e42;
+  --border-secondary: #2d2d30;
+  --border-focus: #007acc;
+  
+  // Input/Button Colors
+  --input-bg: #3c3c3c;
+  --input-border: #464647;
+  --input-focus: #007acc;
+  --button-primary: #0e639c;
+  --button-primary-hover: #1177bb;
+  --button-secondary: #3c3c3c;
+  --button-secondary-hover: #464647;
+  
+  // Chat colors
+  --chat-user-bg: #0e639c;
+  --chat-assistant-bg: #3c3c3c;
+  --chat-system-bg: #2d2d30;
+  
+  // Terminal
+  --terminal-bg: #1e1e1e;
+  --terminal-text: #cccccc;
+  --terminal-cursor: #cccccc;
+  
+  // Syntax highlighting
+  --syntax-keyword: #569cd6;
+  --syntax-string: #ce9178;
+  --syntax-number: #b5cea8;
+  --syntax-comment: #6a9955;
+  --syntax-function: #dcdcaa;
+  --syntax-variable: #9cdcfe;
+  --syntax-type: #4ec9b0;
+  
+  // Aurora Background - Dark Theme
+  --aurora-sky-top: #0a0a1a;
+  --aurora-sky-middle: #1a1a2e;
+  --aurora-sky-bottom: #16213e;
+  --aurora-color-1: rgba(64, 224, 208, 0.6);
+  --aurora-color-2: rgba(0, 255, 127, 0.5);
+  --aurora-color-3: rgba(138, 43, 226, 0.4);
+  --aurora-star-color: #ffffff;
+  --aurora-star-glow: rgba(255, 255, 255, 0.8);
+  --aurora-shooting-star-color: #ffff99;
+  --aurora-atmosphere-glow: rgba(64, 224, 208, 0.1);
+  --aurora-dust-color: rgba(255, 255, 255, 0.1);
+}
+
+// Light Theme Variables
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f3f3;
+  --bg-tertiary: #e8e8e8;
+  --bg-accent: #e1f5fe;
+  
+  --sidebar-bg: #f3f3f3;
+  --sidebar-border: #e0e0e0;
+  --sidebar-hover: #e8e8e8;
+  --sidebar-active: #e1f5fe;
+  
+  --editor-bg: #ffffff;
+  --editor-tab-bg: #e8e8e8;
+  --editor-tab-active: #ffffff;
+  --editor-tab-border: #e0e0e0;
+  
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-accent: #0277bd;
+  --text-success: #388e3c;
+  --text-warning: #f57c00;
+  --text-error: #d32f2f;
+  
+  --border-primary: #e0e0e0;
+  --border-secondary: #e8e8e8;
+  --border-focus: #0277bd;
+  
+  --input-bg: #ffffff;
+  --input-border: #e0e0e0;
+  --input-focus: #0277bd;
+  --button-primary: #0277bd;
+  --button-primary-hover: #0288d1;
+  --button-secondary: #f5f5f5;
+  --button-secondary-hover: #e0e0e0;
+  
+  --chat-user-bg: #0277bd;
+  --chat-assistant-bg: #f5f5f5;
+  --chat-system-bg: #e8e8e8;
+  
+  --terminal-bg: #ffffff;
+  --terminal-text: #333333;
+  --terminal-cursor: #333333;
+  
+  // Aurora Background - Light Theme
+  --aurora-sky-top: #e6f3ff;
+  --aurora-sky-middle: #cce7ff;
+  --aurora-sky-bottom: #b3daff;
+  --aurora-color-1: rgba(135, 206, 235, 0.3);
+  --aurora-color-2: rgba(173, 216, 230, 0.2);
+  --aurora-color-3: rgba(176, 196, 222, 0.2);
+  --aurora-star-color: #4682b4;
+  --aurora-star-glow: rgba(70, 130, 180, 0.5);
+  --aurora-shooting-star-color: #ffd700;
+  --aurora-atmosphere-glow: rgba(135, 206, 235, 0.05);
+  --aurora-dust-color: rgba(70, 130, 180, 0.05);
+}
+
+// Global Styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+// Scrollbar Styling
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 6px;
+  
+  &:hover {
+    background: var(--text-secondary);
+  }
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-secondary);
+}
+
+// Selection
+::selection {
+  background: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+// Focus styles
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+// Utility Classes
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--text-accent); }
+.text-success { color: var(--text-success); }
+.text-warning { color: var(--text-warning); }
+.text-error { color: var(--text-error); }
+
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+
+.border-primary { border-color: var(--border-primary); }
+.border-secondary { border-color: var(--border-secondary); }
+
+// Transitions
+.transition-colors {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.transition-all {
+  transition: all 0.2s ease;
+}

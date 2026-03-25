@@ -1,0 +1,22 @@
+type User @table {
+  id: String! @default(expr: "auth.uid")
+  email: String!
+  displayName: String
+  projects: [Project!]!
+}
+
+type Project @table {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String!
+  ownerId: String! # New field for project ownership
+  users: [User!]!
+  invitations: [Invitation!]!
+}
+
+type Invitation @table {
+  id: UUID! @default(expr: "uuidV4()")
+  toEmail: String!
+  fromUser: User!
+  project: Project!
+  createdAt: Timestamp! @default(expr: "request.time")
+}

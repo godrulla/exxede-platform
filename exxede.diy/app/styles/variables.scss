@@ -1,0 +1,377 @@
+/* Color Tokens Light Theme */
+:root,
+:root[data-theme='light'] {
+  --exxede-elements-borderColor: theme('colors.alpha.gray.10');
+  --exxede-elements-borderColorActive: theme('colors.accent.600');
+  --exxede-elements-focus: theme('colors.accent.500');
+
+  /* Chatbox Animated Border Colors */
+  --exxede-chatbox-border-base: #1e3a8a;
+  --exxede-chatbox-border-highlight: #67e8f9;
+
+  /* Chatbox Text Colors - Darker for better visibility */
+  --exxede-chatbox-textPrimary: theme('colors.gray.950');
+  --exxede-chatbox-textSecondary: theme('colors.gray.900');
+  --exxede-chatbox-textTertiary: theme('colors.gray.600');
+
+  /* Background System */
+  --exxede-elements-background: theme('colors.white');
+  --exxede-elements-backgroundHover: theme('colors.alpha.gray.5');
+  --exxede-elements-bg-depth-1: theme('colors.white');
+  --exxede-elements-bg-depth-2: theme('colors.gray.50');
+  --exxede-elements-bg-depth-3: theme('colors.gray.100');
+  --exxede-elements-bg-depth-4: theme('colors.gray.200');
+
+  --exxede-elements-textPrimary: theme('colors.black');
+  --exxede-elements-textSecondary: theme('colors.gray.800');
+  --exxede-elements-textTertiary: theme('colors.gray.700');
+
+  --exxede-elements-code-background: theme('colors.gray.100');
+  --exxede-elements-code-text: theme('colors.gray.950');
+
+  --exxede-elements-button-primary-background: theme('colors.alpha.accent.10');
+  --exxede-elements-button-primary-backgroundHover: theme('colors.alpha.accent.20');
+  --exxede-elements-button-primary-text: theme('colors.accent.800');
+
+  --exxede-elements-button-secondary-background: rgba(0, 0, 0, 0);
+  --exxede-elements-button-secondary-backgroundHover: theme('colors.alpha.accent.5');
+  --exxede-elements-button-secondary-text: theme('colors.black');
+
+  --exxede-elements-button-danger-background: theme('colors.alpha.red.10');
+  --exxede-elements-button-danger-backgroundHover: theme('colors.alpha.red.20');
+  --exxede-elements-button-danger-text: theme('colors.red.500');
+
+  --exxede-elements-item-contentDefault: theme('colors.gray.900');
+  --exxede-elements-item-contentActive: theme('colors.gray.950');
+  --exxede-elements-item-contentAccent: theme('colors.accent.700');
+  --exxede-elements-item-contentDanger: theme('colors.red.500');
+  --exxede-elements-item-backgroundDefault: rgba(0, 0, 0, 0);
+  --exxede-elements-item-backgroundActive: rgba(0, 0, 0, 0);
+  --exxede-elements-item-backgroundAccent: theme('colors.alpha.accent.10');
+  --exxede-elements-item-backgroundDanger: theme('colors.alpha.red.10');
+
+  --exxede-elements-loader-background: rgba(0, 0, 0, 0);
+  --exxede-elements-loader-progress: theme('colors.accent.500');
+
+  --exxede-elements-artifacts-background: theme('colors.white');
+  --exxede-elements-artifacts-backgroundHover: rgba(0, 0, 0, 0);
+  --exxede-elements-artifacts-borderColor: var(--exxede-elements-borderColor);
+  --exxede-elements-artifacts-inlineCode-background: theme('colors.gray.100');
+  --exxede-elements-artifacts-inlineCode-text: var(--exxede-elements-textPrimary);
+
+  --exxede-elements-actions-background: theme('colors.white');
+  --exxede-elements-actions-code-background: theme('colors.gray.800');
+
+  --exxede-elements-messages-background: theme('colors.gray.100');
+  --exxede-elements-messages-linkColor: theme('colors.accent.500');
+  --exxede-elements-messages-code-background: theme('colors.gray.800');
+  --exxede-elements-messages-inlineCode-background: theme('colors.gray.200');
+  --exxede-elements-messages-inlineCode-text: theme('colors.black');
+
+  /* Chat-specific styling */
+  --exxede-chat-ai-message-bg: var(--exxede-elements-messages-background);
+  --exxede-chat-user-message-bg: var(--exxede-elements-button-primary-background);
+  --exxede-chat-ai-text: var(--exxede-elements-textPrimary);
+  --exxede-chat-user-text: var(--exxede-elements-button-primary-text);
+  --exxede-chat-message-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --exxede-chat-input-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+
+  --exxede-elements-icon-success: theme('colors.green.500');
+  --exxede-elements-icon-error: theme('colors.red.500');
+  --exxede-elements-icon-primary: theme('colors.gray.950');
+  --exxede-elements-icon-secondary: theme('colors.gray.800');
+  --exxede-elements-icon-tertiary: theme('colors.gray.700');
+
+  --exxede-elements-dividerColor: theme('colors.gray.300');
+
+  --exxede-elements-prompt-background: rgba(255, 255, 255, 0);
+
+  --exxede-elements-sidebar-dropdownShadow: theme('colors.alpha.gray.10');
+  --exxede-elements-sidebar-buttonBackgroundDefault: theme('colors.alpha.accent.10');
+  --exxede-elements-sidebar-buttonBackgroundHover: theme('colors.alpha.accent.20');
+  --exxede-elements-sidebar-buttonText: theme('colors.accent.700');
+
+  --exxede-elements-preview-addressBar-background: theme('colors.gray.100');
+  --exxede-elements-preview-addressBar-backgroundHover: theme('colors.alpha.gray.5');
+  --exxede-elements-preview-addressBar-backgroundActive: theme('colors.white');
+  --exxede-elements-preview-addressBar-text: var(--exxede-elements-textPrimary);
+  --exxede-elements-preview-addressBar-textActive: var(--exxede-elements-textPrimary);
+
+  --exxede-elements-terminals-background: theme('colors.white');
+  --exxede-elements-terminals-buttonBackground: var(--exxede-elements-bg-depth-4);
+
+  --exxede-elements-cta-background: theme('colors.gray.100');
+  --exxede-elements-cta-text: theme('colors.black');
+
+  /* Aurora Background - Light Theme */
+  --aurora-sky-top: #e6f3ff;
+  --aurora-sky-middle: #cce7ff;
+  --aurora-sky-bottom: #b3daff;
+  --aurora-color-1: rgba(64, 224, 208, 0.4);
+  --aurora-color-2: rgba(0, 255, 127, 0.3);
+  --aurora-color-3: rgba(138, 43, 226, 0.2);
+  --aurora-star-color: rgba(255, 255, 255, 0.8);
+  --aurora-star-glow: rgba(255, 255, 255, 0.6);
+  --aurora-shooting-star-color: #ffff99;
+  --aurora-atmosphere-glow: rgba(64, 224, 208, 0.1);
+  --aurora-dust-color: rgba(255, 255, 255, 0.05);
+
+  /* Terminal Colors */
+  --exxede-terminal-background: var(--exxede-elements-terminals-background);
+  --exxede-terminal-foreground: #333333;
+  --exxede-terminal-selection-background: #00000040;
+  --exxede-terminal-black: #000000;
+  --exxede-terminal-red: #cd3131;
+  --exxede-terminal-green: #00bc00;
+  --exxede-terminal-yellow: #949800;
+  --exxede-terminal-blue: #0451a5;
+  --exxede-terminal-magenta: #bc05bc;
+  --exxede-terminal-cyan: #0598bc;
+  --exxede-terminal-white: #555555;
+  --exxede-terminal-brightBlack: #686868;
+  --exxede-terminal-brightRed: #cd3131;
+  --exxede-terminal-brightGreen: #00bc00;
+  --exxede-terminal-brightYellow: #949800;
+  --exxede-terminal-brightBlue: #0451a5;
+  --exxede-terminal-brightMagenta: #bc05bc;
+  --exxede-terminal-brightCyan: #0598bc;
+  --exxede-terminal-brightWhite: #a5a5a5;
+  --modern-scrollbar-thumb-background: rgba(100, 100, 100, 0.3);
+  --modern-scrollbar-thumb-backgroundHover: rgba(74, 74, 74, 0.8);
+}
+
+/* Logo theme styling */
+.exxede-logo {
+  filter: brightness(0);
+}
+
+/* Color Tokens Dark Theme */
+:root,
+:root[data-theme='dark'] {
+  --exxede-elements-borderColor: theme('colors.alpha.white.10');
+  --exxede-elements-borderColorActive: theme('colors.accent.500');
+  --exxede-elements-focus: theme('colors.accent.400');
+
+  /* Chatbox Animated Border Colors */
+  --exxede-chatbox-border-base: #ffffff;
+  --exxede-chatbox-border-highlight: #5eead4;
+
+  /* Chatbox Text Colors - Lighter for better visibility on dark background */
+  --exxede-chatbox-textPrimary: theme('colors.gray.50');
+  --exxede-chatbox-textSecondary: theme('colors.gray.100');
+  --exxede-chatbox-textTertiary: theme('colors.gray.300');
+
+  /* Background System */
+  --exxede-elements-background: theme('colors.gray.900');
+  --exxede-elements-backgroundHover: theme('colors.alpha.white.5');
+  --exxede-elements-bg-depth-1: theme('colors.gray.950');
+  --exxede-elements-bg-depth-2: theme('colors.gray.900');
+  --exxede-elements-bg-depth-3: theme('colors.gray.800');
+  --exxede-elements-bg-depth-4: theme('colors.gray.700');
+
+  --exxede-elements-textPrimary: theme('colors.white');
+  --exxede-elements-textSecondary: theme('colors.gray.200');
+  --exxede-elements-textTertiary: theme('colors.gray.700');
+
+  --exxede-elements-code-background: theme('colors.gray.800');
+  --exxede-elements-code-text: theme('colors.white');
+
+  --exxede-elements-button-primary-background: theme('colors.alpha.accent.10');
+  --exxede-elements-button-primary-backgroundHover: theme('colors.alpha.accent.20');
+  --exxede-elements-button-primary-text: theme('colors.accent.800');
+
+  --exxede-elements-button-secondary-background: rgba(255, 255, 255, 0);
+  --exxede-elements-button-secondary-backgroundHover: theme('colors.alpha.accent.10');
+  --exxede-elements-button-secondary-text: theme('colors.white');
+
+  --exxede-elements-button-danger-background: theme('colors.alpha.red.10');
+  --exxede-elements-button-danger-backgroundHover: theme('colors.alpha.red.20');
+  --exxede-elements-button-danger-text: theme('colors.red.500');
+
+  --exxede-elements-item-contentDefault: theme('colors.gray.100');
+  --exxede-elements-item-contentActive: theme('colors.white');
+  --exxede-elements-item-contentAccent: theme('colors.accent.500');
+  --exxede-elements-item-contentDanger: theme('colors.red.500');
+  --exxede-elements-item-backgroundDefault: rgba(255, 255, 255, 0);
+  --exxede-elements-item-backgroundActive: rgba(255, 255, 255, 0);
+  --exxede-elements-item-backgroundAccent: theme('colors.alpha.accent.10');
+  --exxede-elements-item-backgroundDanger: theme('colors.alpha.red.10');
+
+  --exxede-elements-loader-background: rgba(0, 0, 0, 0);
+  --exxede-elements-loader-progress: theme('colors.accent.500');
+
+  --exxede-elements-artifacts-background: theme('colors.gray.900');
+  --exxede-elements-artifacts-backgroundHover: rgba(255, 255, 255, 0);
+  --exxede-elements-artifacts-borderColor: var(--exxede-elements-borderColor);
+  --exxede-elements-artifacts-inlineCode-background: theme('colors.gray.800');
+  --exxede-elements-artifacts-inlineCode-text: theme('colors.white');
+
+  --exxede-elements-actions-background: theme('colors.gray.900');
+  --exxede-elements-actions-code-background: theme('colors.gray.800');
+
+  --exxede-elements-messages-background: theme('colors.gray.800');
+  --exxede-elements-messages-linkColor: theme('colors.accent.500');
+  --exxede-elements-messages-code-background: theme('colors.gray.900');
+  --exxede-elements-messages-inlineCode-background: theme('colors.gray.700');
+  --exxede-elements-messages-inlineCode-text: var(--exxede-elements-textPrimary);
+
+  /* Chat-specific styling */
+  --exxede-chat-ai-message-bg: var(--exxede-elements-messages-background);
+  --exxede-chat-user-message-bg: var(--exxede-elements-button-primary-background);
+  --exxede-chat-ai-text: var(--exxede-elements-textPrimary);
+  --exxede-chat-user-text: var(--exxede-elements-button-primary-text);
+  --exxede-chat-message-shadow: 0 1px 3px 0 rgb(255 255 255 / 0.1), 0 1px 2px -1px rgb(255 255 255 / 0.1);
+  --exxede-chat-input-shadow: inset 0 2px 4px 0 rgb(255 255 255 / 0.05);
+
+  --exxede-elements-icon-success: theme('colors.green.400');
+  --exxede-elements-icon-error: theme('colors.red.400');
+  --exxede-elements-icon-primary: theme('colors.white');
+  --exxede-elements-icon-secondary: theme('colors.gray.200');
+  --exxede-elements-icon-tertiary: theme('colors.gray.300');
+
+  --exxede-elements-dividerColor: theme('colors.gray.300');
+
+  --exxede-elements-prompt-background: rgba(0, 0, 0, 0);
+
+  --exxede-elements-sidebar-dropdownShadow: theme('colors.alpha.gray.30');
+  --exxede-elements-sidebar-buttonBackgroundDefault: theme('colors.alpha.accent.10');
+  --exxede-elements-sidebar-buttonBackgroundHover: theme('colors.alpha.accent.20');
+  --exxede-elements-sidebar-buttonText: theme('colors.accent.500');
+
+  --exxede-elements-preview-addressBar-background: var(--exxede-elements-bg-depth-1);
+  --exxede-elements-preview-addressBar-backgroundHover: theme('colors.alpha.white.5');
+  --exxede-elements-preview-addressBar-backgroundActive: var(--exxede-elements-bg-depth-1);
+  --exxede-elements-preview-addressBar-text: var(--exxede-elements-textPrimary);
+  --exxede-elements-preview-addressBar-textActive: var(--exxede-elements-textPrimary);
+
+  --exxede-elements-terminals-background: var(--exxede-elements-bg-depth-1);
+  --exxede-elements-terminals-buttonBackground: var(--exxede-elements-bg-depth-3);
+
+  --exxede-elements-cta-background: theme('colors.alpha.white.10');
+  --exxede-elements-cta-text: theme('colors.white');
+
+  /* Aurora Background - Dark Theme */
+  --aurora-sky-top: #0a0a1a;
+  --aurora-sky-middle: #1a1a2e;
+  --aurora-sky-bottom: #16213e;
+  --aurora-color-1: rgba(64, 224, 208, 0.8);
+  --aurora-color-2: rgba(0, 255, 127, 0.6);
+  --aurora-color-3: rgba(138, 43, 226, 0.5);
+  --aurora-star-color: #ffffff;
+  --aurora-star-glow: rgba(255, 255, 255, 0.9);
+  --aurora-shooting-star-color: #ffff99;
+  --aurora-atmosphere-glow: rgba(64, 224, 208, 0.2);
+  --aurora-dust-color: rgba(255, 255, 255, 0.1);
+
+  /* Terminal Colors */
+  --exxede-terminal-background: var(--exxede-elements-terminals-background);
+  --exxede-terminal-foreground: #eff0eb;
+  --exxede-terminal-selection-background: #97979b33;
+  --exxede-terminal-black: #000000;
+  --exxede-terminal-red: #ff5c57;
+  --exxede-terminal-green: #5af78e;
+  --exxede-terminal-yellow: #f3f99d;
+  --exxede-terminal-blue: #57c7ff;
+  --exxede-terminal-magenta: #ff6ac1;
+  --exxede-terminal-cyan: #9aedfe;
+  --exxede-terminal-white: #f1f1f0;
+  --exxede-terminal-brightBlack: #686868;
+  --exxede-terminal-brightRed: #ff5c57;
+  --exxede-terminal-brightGreen: #5af78e;
+  --exxede-terminal-brightYellow: #f3f99d;
+  --exxede-terminal-brightBlue: #57c7ff;
+  --exxede-terminal-brightMagenta: #ff6ac1;
+  --exxede-terminal-brightCyan: #9aedfe;
+  --exxede-terminal-brightWhite: #f1f1f0;
+  --modern-scrollbar-thumb-background: rgba(100, 100, 100, 0.3);
+  --modern-scrollbar-thumb-backgroundHover: rgba(10, 10, 10, 0.8);
+}
+
+/* Logo dark theme styling */
+:root[data-theme='dark'] .exxede-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Auth text button styling */
+.auth-text-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+}
+
+.auth-text-button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.auth-text-button:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.auth-text-button:active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/*
+ * Font System
+ */
+:root {
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', 'Courier New', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Hacker Aesthetic Colors */
+  --matrix-green: #00ff00;
+  --matrix-green-dark: #008000;
+  --terminal-green: #39ff14;
+  --cyber-blue: #00ffff;
+  --neon-purple: #bf00ff;
+}
+
+/*
+ * Element Tokens
+ *
+ * Hierarchy: Element Token -> (Element Token | Color Tokens) -> Primitives
+ */
+:root {
+  --header-height: 54px;
+  --chat-max-width: 39.6rem;
+  --chat-min-width: 640px;
+  --workbench-width: min(calc(100% - var(--chat-min-width)), 2536px);
+  --workbench-inner-width: var(--workbench-width);
+  --workbench-left: calc(100% - var(--workbench-width));
+
+  /* Toasts */
+  --toastify-color-progress-success: var(--exxede-elements-icon-success);
+  --toastify-color-progress-error: var(--exxede-elements-icon-error);
+
+  /* Terminal */
+  --exxede-elements-terminal-backgroundColor: var(--exxede-terminal-background);
+  --exxede-elements-terminal-textColor: var(--exxede-terminal-foreground);
+  --exxede-elements-terminal-cursorColor: var(--exxede-terminal-foreground);
+  --exxede-elements-terminal-selection-backgroundColor: var(--exxede-terminal-selection-background);
+  --exxede-elements-terminal-color-black: var(--exxede-terminal-black);
+  --exxede-elements-terminal-color-red: var(--exxede-terminal-red);
+  --exxede-elements-terminal-color-green: var(--exxede-terminal-green);
+  --exxede-elements-terminal-color-yellow: var(--exxede-terminal-yellow);
+  --exxede-elements-terminal-color-blue: var(--exxede-terminal-blue);
+  --exxede-elements-terminal-color-magenta: var(--exxede-terminal-magenta);
+  --exxede-elements-terminal-color-cyan: var(--exxede-terminal-cyan);
+  --exxede-elements-terminal-color-white: var(--exxede-terminal-white);
+  --exxede-elements-terminal-color-brightBlack: var(--exxede-terminal-brightBlack);
+  --exxede-elements-terminal-color-brightRed: var(--exxede-terminal-brightRed);
+  --exxede-elements-terminal-color-brightGreen: var(--exxede-terminal-brightGreen);
+  --exxede-elements-terminal-color-brightYellow: var(--exxede-terminal-brightYellow);
+  --exxede-elements-terminal-color-brightBlue: var(--exxede-terminal-brightBlue);
+  --exxede-elements-terminal-color-brightMagenta: var(--exxede-terminal-brightMagenta);
+  --exxede-elements-terminal-color-brightCyan: var(--exxede-terminal-brightCyan);
+  --exxede-elements-terminal-color-brightWhite: var(--exxede-terminal-brightWhite);
+}

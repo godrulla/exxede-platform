@@ -1,0 +1,146 @@
+.animated {
+  animation-fill-mode: both;
+  animation-duration: var(--animate-duration, 0.2s);
+  animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+  &.fadeInRight {
+    animation-name: fadeInRight;
+  }
+
+  &.fadeOutRight {
+    animation-name: fadeOutRight;
+  }
+
+  &.fadeInUp {
+    animation-name: fadeInUp;
+  }
+
+  &.messageSlideIn {
+    animation-name: messageSlideIn;
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  &.messageSlideInUser {
+    animation-name: messageSlideInUser;
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeOutRight {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.dropdown-animation {
+  opacity: 0;
+  animation: fadeMoveDown 0.15s forwards;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeMoveDown {
+  to {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+/* Chatbox Static Border */
+.chatbox-animated-border {
+  border: 1px solid var(--exxede-chatbox-border-base);
+  opacity: 0.3;
+}
+
+/* Legacy class - use .exxede-border-accent instead */
+.chatbox-border-style {
+  border: 1px solid var(--exxede-chatbox-border-base);
+  opacity: 0.3;
+}
+
+/* Chat Message Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messageSlideInUser {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typing Indicator Animation */
+@keyframes typing {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  
+  span {
+    animation: typing 1.4s infinite;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--exxede-elements-textSecondary);
+    
+    &:nth-child(2) {
+      animation-delay: 200ms;
+    }
+    
+    &:nth-child(3) {
+      animation-delay: 400ms;
+    }
+  }
+}

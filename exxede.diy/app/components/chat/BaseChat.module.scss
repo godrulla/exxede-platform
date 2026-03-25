@@ -1,0 +1,44 @@
+.BaseChat {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  
+  &[data-chat-visible="true"] {
+    .workbench {
+      transform: translateX(100%);
+    }
+  }
+  
+  &[data-chat-visible="false"] {
+    .chat-container {
+      transform: translateX(-100%);
+    }
+  }
+  
+  .chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .workbench {
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  // Responsive breakpoints
+  @media (max-width: 768px) {
+    .sidebar {
+      position: absolute;
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      
+      &.open {
+        transform: translateX(0);
+      }
+    }
+  }
+}
