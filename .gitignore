@@ -6,3 +6,10 @@ __pycache__/
 .DS_Store
 dist/
 .next/
+storybook-static/
+out/
+!.env.example
+firebase-debug.log
+firebase-debug.*.log
+*.log
+pglite-debug.log
